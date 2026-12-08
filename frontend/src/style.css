@@ -25,6 +25,13 @@ button {
   cursor: pointer;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #b49aff;
+  outline-offset: 3px;
+}
+
 .app-container {
   display: flex;
   min-height: 100vh;
@@ -376,7 +383,7 @@ button {
   display: flex;
   flex-direction: column;
   width: 100%;
-  height: 650px;
+  height: min(650px, calc(100dvh - 240px));
   min-height: 450px;
   overflow: hidden;
   background: #11111f;
@@ -746,6 +753,65 @@ input[type="file"] {
   outline: none;
 }
 
+.file-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 22px;
+  background: #0e0e1a;
+  border: 1px dashed #45405e;
+  border-radius: 14px;
+}
+
+.upload-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  background: #29213f;
+  border: 1px solid #574080;
+  border-radius: 12px;
+  font-size: 20px;
+}
+
+.file-upload h2 {
+  color: #f5f3ff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+}
+
+.file-upload > p:not(.selected-file, .error-message, .success-message) {
+  color: #9291a9;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.file-upload input[type="file"] {
+  padding: 12px;
+  background: #151421;
+  border: 1px solid #39334f;
+  border-radius: 10px;
+}
+
+.file-upload .selected-file {
+  max-width: 100%;
+  color: #cbbaff;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.file-upload .error-message,
+.file-upload .success-message {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.file-upload .success-message {
+  color: #75d6a0;
+}
+
 input[type="file"]::file-selector-button {
   background: #29213f;
   color: #d7c4ff;
@@ -795,8 +861,17 @@ input[type="file"]::file-selector-button:hover {
 
 @media (max-width: 600px) {
   .chat-window {
-    height: 600px;
+    height: min(600px, calc(100dvh - 240px));
+    min-height: 360px;
     border-radius: 14px;
+  }
+
+  .file-upload {
+    padding: 16px;
+  }
+
+  .file-upload input[type="file"] {
+    padding: 9px;
   }
 
   .chat-messages {

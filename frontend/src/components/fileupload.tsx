@@ -71,25 +71,28 @@ export default function FileUpload({ onUploadSuccess }: FileUploadProps) {
   return (
     <div className="file-upload">
 
-      <div className="upload-icon">📄</div>
+      <div className="upload-icon" aria-hidden="true">📄</div>
 
       <h2>Upload Your PDF</h2>
 
-      <p>Select a PDF document to start chatting with AI.</p>
+      <p id="upload-help">Select a PDF document to start chatting with AI.</p>
 
       <input
         type="file"
         accept=".pdf,application/pdf"
+        aria-label="Choose a PDF document"
+        aria-describedby="upload-help"
         onChange={handleFileChange}
       />
 
       {file && (
-        <p className="selected-file">
+        <p className="selected-file" aria-live="polite">
           Selected: {file.name}
         </p>
       )}
 
       <button
+        type="button"
         onClick={handleUpload}
         disabled={!file || loading}
       >
@@ -97,11 +100,11 @@ export default function FileUpload({ onUploadSuccess }: FileUploadProps) {
       </button>
 
       {error && (
-        <p className="error-message">{error}</p>
+        <p className="error-message" role="alert">{error}</p>
       )}
 
       {success && (
-        <p className="success-message">{success}</p>
+        <p className="success-message" role="status">{success}</p>
       )}
 
     </div>
