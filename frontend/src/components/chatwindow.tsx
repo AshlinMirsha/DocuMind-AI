@@ -182,7 +182,7 @@ export default function ChatWindow({ documentId }: ChatWindowProps) {
 
       {/* Error Message */}
       {error && (
-        <div className="error-message">
+        <div className="error-message" role="alert">
           {error}
         </div>
       )}
@@ -193,6 +193,7 @@ export default function ChatWindow({ documentId }: ChatWindowProps) {
         <input
           type="text"
           placeholder="Message DocuMind AI..."
+          aria-label="Message DocuMind AI"
           value={question}
           onChange={event => setQuestion(event.target.value)}
           disabled={loading}
