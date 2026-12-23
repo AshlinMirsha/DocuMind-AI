@@ -83,6 +83,20 @@ def register():
     except Exception as error:
         return jsonify({"error": str(error)}), 400
 
+@app.route("/", methods=["GET"])
+def home():
+    return jsonify({
+        "service": "DocuMind AI",
+        "status": "running"
+    }), 200
+
+
+@app.route("/api/health", methods=["GET"])
+def health():
+    return jsonify({
+        "service": "DocuMind AI Backend",
+        "status": "healthy"
+    }), 200
 
 @app.route("/api/login", methods=["POST"])
 def login():
