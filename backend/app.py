@@ -11,7 +11,15 @@ from supabase import create_client
 load_dotenv()
 
 app = Flask(__name__)
-CORS(app)
+allowed_origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ALLOWED_ORIGINS",
+        "https://documind-ai-fronten.vercel.app,http://localhost:5173,http://127.0.0.1:5173",
+    ).split(",")
+    if origin.strip()
+]
+CORS(app, resources={r"/api/*": {"origins": allowed_origins}})
 
 app.config["MAX_CONTENT_LENGTH"] = 25 * 1024 * 1024
 
@@ -80,8 +88,9 @@ def register():
             ),
             201,
         )
-    except Exception as error:
-        return jsonify({"error": str(error)}), 400
+    except Exception:
+        app.logger.exception("Supabase registration request failed")
+        return jsonify({"error": "Registration could not be completed. Please try again."}), 502
 
 @app.route("/", methods=["GET"])
 def home():

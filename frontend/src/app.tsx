@@ -13,89 +13,9 @@ import {
 import FileUpload from './components/fileupload';
 import ChatWindow from './components/chatwindow';
 import type { UploadResult } from './services/api';
+import { loginUser, registerUser, type AuthResponse, type AuthUser } from './services/auth';
 
 import './style.css';
-
-
-// ==========================================
-// AUTHENTICATION API CONFIGURATION
-// ==========================================
-
-const API_BASE_URL = 'http://127.0.0.1:5000';
-
-
-interface AuthUser {
-  id: string;
-  name: string;
-  email: string;
-}
-
-
-interface AuthResponse {
-  message: string;
-  user?: AuthUser;
-  access_token?: string;
-  refresh_token?: string;
-  confirmation_required?: boolean;
-}
-
-
-// REGISTER USER
-
-async function registerUser(
-  name: string,
-  email: string,
-  password: string
-): Promise<AuthResponse> {
-
-  const response = await fetch(`${API_BASE_URL}/api/register`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      name,
-      email,
-      password
-    })
-  });
-
-  const data = await response.json().catch(() => null);
-
-  if (!response.ok) {
-    throw new Error(data?.error || 'Registration failed.');
-  }
-
-  return data;
-}
-
-
-// LOGIN USER
-
-async function loginUser(
-  email: string,
-  password: string
-): Promise<AuthResponse> {
-
-  const response = await fetch(`${API_BASE_URL}/api/login`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      email,
-      password
-    })
-  });
-
-  const data = await response.json().catch(() => null);
-
-  if (!response.ok) {
-    throw new Error(data?.error || 'Login failed.');
-  }
-
-  return data;
-}
 
 
 // ==========================================
